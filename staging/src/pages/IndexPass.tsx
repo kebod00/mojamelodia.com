@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import SEO from "@/components/SEO";
+import Navbar from "@/components/landing/Navbar";
 import SampleSongs from "@/components/landing/SampleSongs";
 import Testimonials from "@/components/landing/Testimonials";
 import Footer from "@/components/landing/Footer";
@@ -76,18 +77,7 @@ const IndexPass = () => {
       <div className="mp-bar">Twórz, ile chcesz piosenek · jedna opłata <b>{PASS_PRICE} zł</b></div>
       {xmas > 0 && <div className="mp-bar2">Do Wigilii {xmas === 1 ? "został 1 dzień" : `zostało ${xmas} dni`}. Zdążysz z piosenką pod choinkę.</div>}
 
-      <header className="mp-wrap mp-head">
-        <Link to="/" className="mp-logo">
-          <i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round"><path d="M5 14v-4M9.5 18V6M14 15V9M18.5 19V5" /></svg></i>
-          <span>Twoja <span>Melodia</span></span>
-        </Link>
-        <nav>
-          <a className="hide-s" href="#jak">Jak to działa</a>
-          <a className="hide-s" href="#opinie">Opinie</a>
-          <a className="hide-s" href="#pytania">Pytania</a>
-          <Link to="/sledz">Moje zamówienie</Link>
-        </nav>
-      </header>
+      <Navbar ctaHref="/stworz" />
 
       <main style={{ flex: 1 }}>
         <section className="mp-hero">
@@ -132,7 +122,7 @@ const IndexPass = () => {
           </div>
         </section>
 
-        <section className="mp-wrap mp-narrow mp-sec" id="jak">
+        <section className="mp-wrap mp-narrow mp-sec" id="jak-to-dziala">
           <h2 style={{ marginBottom: 4 }}>Jak powstaje Twoja piosenka</h2>
           <div className="mp-steps">
             {STEPS.map(([k, t, d], i) => (
@@ -187,7 +177,7 @@ const IndexPass = () => {
           </div>
         </section>
 
-        <section className="mp-wrap mp-narrow mp-sec" id="pytania" style={{ paddingBottom: 8 }}>
+        <section className="mp-wrap mp-narrow mp-sec" id="faq" style={{ paddingBottom: 8 }}>
           <h2>Pytania</h2>
           <div className="mp-faq">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
         </section>
