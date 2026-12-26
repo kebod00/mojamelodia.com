@@ -1,0 +1,20 @@
+import { useState, useEffect } from "react"; import { Button } from "@/components/ui/button";
+const CookieBanner = () => {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => { const consent = localStorage.getItem("cookie-consent"); if (!consent) setVisible(true); }, []);
+  const accept = () => { localStorage.setItem("cookie-consent", "accepted"); setVisible(false); };
+  const reject = () => { localStorage.setItem("cookie-consent", "rejected"); setVisible(false); };
+  if (!visible) return null;
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border px-3 py-2.5 sm:p-4 shadow-lg">
+      <div className="max-w-5xl mx-auto flex items-center gap-3 sm:gap-4">
+        <p className="text-xs sm:text-sm text-muted-foreground flex-1 leading-snug">
+          <span className="sm:hidden">Używamy plików cookie do analizy ruchu.{" "}</span>
+          <span className="hidden sm:inline">Ta strona używa plików cookie w celu poprawy jakości usług i analizy ruchu. Korzystając z serwisu, zgadzasz się na ich użycie.{" "}</span>
+          <a href="/polityka-prywatnosci" className="underline text-primary hover:text-primary/80">Polityka prywatności</a>
+        </p>
+        <div className="flex gap-2 shrink-0"><Button variant="outline" size="sm" className="h-10 sm:h-9" onClick={reject}>Odrzuć</Button><Button size="sm" className="h-10 sm:h-9" onClick={accept}>Akceptuję</Button></div>
+      </div>
+    </div>);
+};
+export default CookieBanner;
